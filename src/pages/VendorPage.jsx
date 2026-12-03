@@ -26,8 +26,12 @@ function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <MenuList
-items={menu.map((item) => ({ ...item, vendorName: vendor.name }))}
-/>
+        items={menu.map((item) => ({
+          ...item,
+          vendorName: vendor.name,
+          vendorOwnerUid: vendor.ownerUid ?? null,
+       }))}
+     />
     </section>
   )
 }
